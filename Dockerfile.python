@@ -1,0 +1,31 @@
+# Python 3.11 slim image for the core engine
+FROM python:3.11-slim
+
+# Set working directory
+WORKDIR /app
+
+# Install system dependencies for potential native modules
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gcc \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements first for better caching
+COPY requirements.txt .
+
+# Install Python dependencies
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy source code
+COPY src/ ./src/
+COPY data/ ./data/
+COPY config/ ./config/
+COPY templates/ ./templates/
+
+# Create directories for runtime data
+RUN mkdir -p logs data/cache
+
+# Set Python path
+ENV PYTHONPATH=/app
+
+# Default command runs the CLI help
+CMD ["python", "-m", "src.cli", "--help"]

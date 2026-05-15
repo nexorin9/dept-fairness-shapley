@@ -1,0 +1,174 @@
+Task 1: 完成
+- 创建 dept-fairness-shapley/ 目录结构
+- 复制 buymeacoffee.png
+- 创建 .gitignore
+- 创建 README.md（含打赏区块）
+- 创建 data/、templates/、src/data/、src/engine/、src/cli/ 目录
+
+Task 2: 完成
+- 创建 src/engine/__init__.py
+- 实现 DataSourceEnum（his/hr/qc）
+- 实现 DeptDataRecord 数据类（科室基础信息）
+- 实现 HisDataAdapter：读取HIS业务数据（工作量、收入）
+- 实现 HrDataAdapter：读取人事排班数据（夜班、离职）
+- 实现 QcDataAdapter：读取质控评分数据
+- 实现 DataMerger：合并多源数据到统一格式
+- 实现 simulate_sample_data()：生成示例科室数据
+- 创建 tests/test_data_adapter.py 测试模拟数据生成
+
+Task 3: 完成
+- 实现 FactorTypeEnum（BED_SIZE/TALENT_STRUCTURE/WORKLOAD/RISK_FACTOR/TURNOVER_RATE/NIGHT_SHIFT）
+- 实现 RawFactor 数据类（含科室名、因子类型、原始值）
+- 实现 Standardizer：MinMaxScaler 标准化因子值到 [0,1]
+- 实现 AhpPairwiseComparator：构建两两比较矩阵
+- 实现 AhpWeightCalculator：计算 AHP 一致性比率和因子权重向量
+- 实现 FactorValueCalculator：计算综合因子值（标准化值×AHP权重）
+- 创建 tests/test_factor_engine.py 测试 AHP 权重计算
+- 验证：矩阵一致性 CR = 0.0733 < 0.1
+
+Task 4: 完成
+- 实现 PerformanceGame 类：将科室绩效评分建模为合作博弈（n个因子玩家）
+- 实现 ShapleyValueCalculator：精确计算 Shapley 值（枚举法，适合因子数≤10）
+- 实现 ShapleyValueSamplingCalculator：Monte Carlo 采样近似（适合因子数>10）
+- 实现 get_contribution_report()：生成每个因子贡献度报告（绝对值+百分比）
+- 实现 get_shapley_vector()：返回 Shapley 值向量
+- 实现 get_fairness_gap()：计算当前评分 vs 公平评分之间的差距
+- 创建 tests/test_shapley_engine.py 测试 Shapley 计算（18个测试全部通过）
+- 对比精确计算 vs 采样近似的误差率（误差 < 1%，满足要求）
+
+Task 5: 完成
+- 创建 src/cli/__init__.py
+- 实现 argparser：定义 --dept、--factor-detail、--compare、--output、--baseline 参数
+- 实现 load_data()：加载数据（模拟或真实）
+- 实现 compute_shapley()：调用因子引擎和 Shapley 引擎
+- 实现 format_text_report()：格式化纯文本报告
+- 实现 format_json_report()：输出 JSON 格式
+- 实现 format_csv_report()：输出 CSV 格式
+- 实现 print_radar_chart()：用 ASCII 艺术打印雷达图
+- 创建 tests/test_cli.py 测试命令行参数解析（15个测试全部通过）
+
+Task 6: 完成
+- 创建 node_app/ 目录
+- 创建 node_app/package.json（name: dept-fairness-shapley-cli, version: 1.0.0）
+- 创建 node_app/tsconfig.json（target: ES2020, module: commonjs）
+- 安装依赖：typescript、commander、chalk、@types/node
+- 创建 node_app/src/ 目录结构
+- 创建 node_app/src/index.ts 入口文件
+- 创建 node_app/.gitignore
+- 编译 TypeScript 验证项目可运行
+
+Task 7: 完成
+- 创建 node_app/src/cli/commands/ 和 renderers/ 目录结构
+- 实现 RadarChartRenderer：绘制 ASCII 雷达图（6个因子轴）
+- 实现 BarChartRenderer：绘制科室对比条形图
+- 实现 ColorFormatter：使用 chalk 高亮关键数据
+- 实现 ReportCommand：解析 Python JSON 输出并渲染单科室报告
+- 实现 CompareReportGenerator：生成多科室横向对比报告
+- 在 index.ts 注册 report 和 compare 命令
+- 修复 CLI Python bug（compare 模式下多余的 return 语句导致 JSON 输出截断）
+- 测试通过：python src/cli/cli.py --dept 急诊科 --output json | node dist/index.js report
+- 测试通过：python src/cli/cli.py --baseline --compare --dept 急诊科 --dept 骨科 --output json | node dist/index.js compare
+
+Task 8: 完成
+- 创建 node_app/src/api/ 目录
+- 实现 server.ts：Express.js REST API（GET /api/health、GET /api/dept?name=、GET /api/compare?depts=）
+- 实现 run_python_analysis()：调用 Python CLI 并解析 JSON
+- 实现 ErrorHandler：统一错误处理
+- 支持 --port 和 --host 参数（环境变量 API_PORT/PORT）
+- 测试通过：GET /api/health 返回 {"status":"ok"}
+- 测试通过：GET /api/dept?name=急诊科 返回 Shapley 分析结果（中文科室名 URL 编码后正确）
+- 测试通过：GET /api/compare?depts=急诊科,骨科 返回多科室对比结果
+- API 服务可在端口 3001 正常启动
+
+Task 9: 完成
+- 创建 node_app/public/ 目录
+- 实现 index.html（含全屏仪表盘布局）
+- 实现 radar_chart.js：绘制 SVG 雷达图（6轴：床位/人才/强度/风险/离职/夜班）
+- 实现 bar_chart.js：绘制因子贡献水平条形图
+- 实现 comparison_table.js：渲染科室对比排名表
+- 实现 fetch_api.js：调用 /api/dept 和 /api/compare
+- 实现 main.js：页面初始化和数据加载
+- 添加 CSS 样式（仪表盘风格）
+- 更新 server.ts 添加静态文件服务和根路径路由
+- TypeScript 编译通过
+- 前端页面已就绪
+
+Task 10: 完成
+- 创建 src/engine/explanation_generator.py（FactorExplanation + ExplanationGenerator）
+- 实现 generate()：生成因子贡献解释文本
+- 实现 format_percentage()：百分比格式化
+- 实现 get_actionable_tips()：生成整改建议
+- 实现 get_comparison_text()：生成科室对比文本
+- 实现 to_dict()：输出字典格式
+- 创建 tests/test_explanation_generator.py（11个测试全部通过）
+
+Task 11: 完成
+- 创建 src/engine/ahp_calibrator.py（PairwiseMatrix + AhpCalibrator）
+- 实现 AhpCalibrator.load_from_yaml()：从 YAML 加载比较矩阵
+- 实现 AhpCalibrator.save_to_yaml()：导出权重配置
+- 实现 AhpCalibrator.validate_matrix()：检验矩阵一致性 CR < 0.1
+- 实现 AhpCalibrator.get_default_matrix()：返回默认矩阵
+- 创建 config/ahp_default.yaml 默认配置
+- 创建 tests/test_ahp_calibrator.py（14个测试全部通过）
+- 验证配置加载和保存功能
+
+Task 12: 完成
+- 创建 src/engine/ranking_engine.py（RankingEntry + RankingEngine）
+- 实现 RankingEngine.compute()：计算所有科室各因子排名
+- 实现 RankingEngine.get_benchmark()：识别标杆科室
+- 实现 RankingEngine.get_gap()：计算某科室与标杆的差距
+- 实现 RankingEngine.get_potential()：评估优化潜力
+- 实现 format_ranking_table()：格式化排名表输出
+- 创建 tests/test_ranking_engine.py（20个测试全部通过）
+- 验证排名逻辑正确性
+
+Task 13: 完成
+- 创建 src/engine/sensitivity_analysis.py（SensitivityAnalyzer、SensitivityMatrix、SensitivityIndex）
+- 实现 compute_sensitivity_matrix()：计算因子间敏感性矩阵
+- 实现 get_sensitivity_indices()：计算敏感性指数并排序
+- 实现 get_robust_factors()：识别稳健因子（敏感性低）
+- 实现 get_sensitive_factors()：识别敏感因子（敏感性高）
+- 实现 get_top_sensitive_factors()：获取最敏感的n个因子
+- 实现 get_most_robust_factors()：获取最稳健的n个因子
+- 实现 format_sensitivity_report()：生成敏感性分析报告
+- 创建 tests/test_sensitivity.py（15个测试全部通过）
+- 创建 src/engine/data_validator.py（ValidationIssue + ValidationReport + DataIntegrityChecker + OutlierDetector + ConsistencyChecker）
+- 实现 validate_all()：运行所有验证检查
+- 实现 raise_warning()：在 CLI 输出警告信息
+- 创建 tests/test_data_validator.py（9个测试全部通过）
+- 验证能捕获常见数据问题
+
+Task 14: 完成
+- 创建 src/engine/time_series_engine.py（TimeSeriesEngine、TimeSeriesEntry、TrendResult、TrendDirection）
+- 实现 TimeSeriesEngine.load_period()：加载某时间段数据
+- 实现 TimeSeriesEngine.compare()：对比两个时间段的 Shapley 向量
+- 实现 TimeSeriesEngine.get_trend()：输出因子贡献趋势（上升/下降/稳定）
+- 实现 format_trend_chart_ascii()：输出 ASCII 趋势图
+- 实现 format_time_series_summary()：格式化时间段对比摘要
+- 创建 tests/test_time_series.py（14个测试全部通过）
+- 验证趋势分析逻辑正确性
+
+Task 15: 完成
+- 创建 src/engine/interaction_engine.py（InteractionIndex + InteractionEngine + KOrderInteraction）
+- 实现 InteractionEngine.compute_pairwise()：计算两两因子交互指数
+- 实现 InteractionEngine.compute_all()：计算所有 k 阶交互效应
+- 实现 InteractionEngine.get_significant_pairs()：找出显著交互的因子对
+- 实现 InteractionEngine.get_most_interactive_factors()：识别交互性最强的因子
+- 实现 format_interaction_matrix()：格式化交互矩阵
+- 创建 tests/test_interaction.py（10个测试全部通过）
+
+Task 17: 完成
+- 创建 tests/integration/test_cli_workflow.py（CLI 端到端工作流集成测试）
+- 实现 TestCliWorkflow：测试单科室 JSON 输出、科室对比报告、因子详情、CSV 输出
+- 实现 TestCompareWorkflow：测试多科室对比、JSON 输出格式验证
+- 修复 JSON 解析逻辑（支持无日志前缀的纯 JSON 输出）
+- 修复 CSV 表头验证（支持中文表头 "因子,Shapley值,绝对贡献,百分比"）
+- 测试通过：9个测试全部通过
+- 验证 CLI 工作流：加载模拟数据 → 计算 AHP 权重 → 计算 Shapley → 输出报告
+
+Task 18: 完成
+- 创建 tests/integration/test_pipeline.py（Python CLI + TypeScript CLI 联合测试，4个测试全部通过）
+- 验证单科室雷达图渲染（python | node report）
+- 验证多科室对比条形图渲染（python | node compare）
+- 修复 pipeline 测试中的命令判断逻辑（--compare 时使用 node compare 命令）
+- 验证端到端数据流正确：Python JSON → Node 解析 → 彩色图表输出

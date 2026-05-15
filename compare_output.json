@@ -1,0 +1,153 @@
+{
+  "type": "compare",
+  "depts": [
+    "急诊科",
+    "骨科"
+  ],
+  "results": {
+    "急诊科": {
+      "dept_name": "急诊科",
+      "factor_names": [
+        "bed_size",
+        "talent_structure",
+        "workload",
+        "risk_factor",
+        "turnover_rate",
+        "night_shift"
+      ],
+      "shapley_values": {
+        "bed_size": 0.48756903896653947,
+        "talent_structure": 0.4400891495748853,
+        "workload": 0.48987492686331335,
+        "risk_factor": 0.7130592350449708,
+        "turnover_rate": 0.21305923504497093,
+        "night_shift": 0.21305923504497093
+      },
+      "contributions": {
+        "bed_size": {
+          "absolute": 0.48756903896653947,
+          "percentage": 19.07016761729929
+        },
+        "talent_structure": {
+          "absolute": 0.4400891495748853,
+          "percentage": 17.21309840907212
+        },
+        "workload": {
+          "absolute": 0.48987492686331335,
+          "percentage": 19.160357242119165
+        },
+        "risk_factor": {
+          "absolute": 0.7130592350449708,
+          "percentage": 27.88971006484276
+        },
+        "turnover_rate": {
+          "absolute": 0.21305923504497093,
+          "percentage": 8.333333333333334
+        },
+        "night_shift": {
+          "absolute": 0.21305923504497093,
+          "percentage": 8.333333333333334
+        }
+      },
+      "total_score": 0.42611847008994186,
+      "fairness_gap": 0.0,
+      "use_sampling": false
+    },
+    "骨科": {
+      "dept_name": "骨科",
+      "factor_names": [
+        "bed_size",
+        "talent_structure",
+        "workload",
+        "risk_factor",
+        "turnover_rate",
+        "night_shift"
+      ],
+      "shapley_values": {
+        "bed_size": 0.46406080066886846,
+        "talent_structure": 0.22378895505067864,
+        "workload": 0.6895509967472999,
+        "risk_factor": 0.30382350072043696,
+        "turnover_rate": 0.18955099674729972,
+        "night_shift": 0.4038367110330141
+      },
+      "contributions": {
+        "bed_size": {
+          "absolute": 0.46406080066886846,
+          "percentage": 20.40175681092706
+        },
+        "talent_structure": {
+          "absolute": 0.22378895505067864,
+          "percentage": 9.838555274082045
+        },
+        "workload": {
+          "absolute": 0.6895509967472999,
+          "percentage": 30.315104667521915
+        },
+        "risk_factor": {
+          "absolute": 0.30382350072043696,
+          "percentage": 13.357157437578646
+        },
+        "turnover_rate": {
+          "absolute": 0.18955099674729972,
+          "percentage": 8.33333333333333
+        },
+        "night_shift": {
+          "absolute": 0.4038367110330141,
+          "percentage": 17.75409247655701
+        }
+      },
+      "total_score": 0.3791019934945996,
+      "fairness_gap": 0.0,
+      "use_sampling": false
+    }
+  }
+}
+{
+  "dept_name": "急诊科",
+  "factor_names": [
+    "bed_size",
+    "talent_structure",
+    "workload",
+    "risk_factor",
+    "turnover_rate",
+    "night_shift"
+  ],
+  "shapley_values": {
+    "bed_size": 0.48756903896653947,
+    "talent_structure": 0.4400891495748853,
+    "workload": 0.48987492686331335,
+    "risk_factor": 0.7130592350449708,
+    "turnover_rate": 0.21305923504497093,
+    "night_shift": 0.21305923504497093
+  },
+  "contributions": {
+    "bed_size": {
+      "absolute": 0.48756903896653947,
+      "percentage": 19.07016761729929
+    },
+    "talent_structure": {
+      "absolute": 0.4400891495748853,
+      "percentage": 17.21309840907212
+    },
+    "workload": {
+      "absolute": 0.48987492686331335,
+      "percentage": 19.160357242119165
+    },
+    "risk_factor": {
+      "absolute": 0.7130592350449708,
+      "percentage": 27.88971006484276
+    },
+    "turnover_rate": {
+      "absolute": 0.21305923504497093,
+      "percentage": 8.333333333333334
+    },
+    "night_shift": {
+      "absolute": 0.21305923504497093,
+      "percentage": 8.333333333333334
+    }
+  },
+  "total_score": 0.42611847008994186,
+  "fairness_gap": 0.0,
+  "use_sampling": false
+}

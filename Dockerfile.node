@@ -1,0 +1,23 @@
+# Node.js 20 slim image for the API and CLI
+FROM node:20-slim
+
+# Set working directory
+WORKDIR /app
+
+# Copy package files
+COPY node_app/package*.json ./
+
+# Install Node.js dependencies
+RUN npm install --production
+
+# Copy compiled TypeScript output
+COPY node_app/dist/ ./dist/
+
+# Create public directory for web files
+RUN mkdir -p public
+
+# Set environment
+ENV NODE_ENV=production
+
+# Default command runs the API server
+CMD ["node", "dist/api/server.js"]

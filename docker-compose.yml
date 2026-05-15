@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  python-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.python
+    container_name: dept-fairness-python
+    environment:
+      - PYTHON_ENV=production
+      - API_HOST=0.0.0.0
+      - API_PORT=3000
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
+      - ./logs:/app/logs
+    networks:
+      - dept-fairness-network
+    restart: unless-stopped
+
+  node-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.node
+    container_name: dept-fairness-node
+    environment:
+      - NODE_ENV=production
+      - API_HOST=0.0.0.0
+      - API_PORT=3001
+      - PYTHON_CLI_PATH=/app/../src/cli/cli.py
+    ports:
+      - "3001:3001"
+    depends_on:
+      - python-api
+    networks:
+      - dept-fairness-network
+    restart: unless-stopped
+
+networks:
+  dept-fairness-network:
+    driver: bridge

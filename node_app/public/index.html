@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>科室绩效公平感分析 - Shapley值可视化</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 头部 -->
+    <header class="header" id="header">
+      <h1>科室绩效公平感分析</h1>
+      <p>急诊科 - Shapley 值因子贡献分析 | 每30秒自动刷新</p>
+    </header>
+
+    <!-- 控件栏 -->
+    <div class="controls" id="controls">
+      <!-- 由 main.js 动态渲染 -->
+    </div>
+
+    <!-- 加载状态 -->
+    <div class="loading" id="loading" style="display: none;">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="main-content" id="main-content">
+      <!-- 统计卡片 -->
+      <div id="stats-container" class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">科室</div>
+          <div class="stat-value">-</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">综合评分</div>
+          <div class="stat-value highlight">-</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">公平差距</div>
+          <div class="stat-value">-</div>
+        </div>
+      </div>
+
+      <!-- 雷达图和条形图 -->
+      <div class="main-content" style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+        <!-- 雷达图卡片 -->
+        <div class="card">
+          <h3 class="card-title">因子贡献雷达图</h3>
+          <div class="radar-container" id="radar-container">
+            <div class="no-data">
+              <div class="no-data-icon">📊</div>
+              <p>加载中...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 条形图卡片 -->
+        <div class="card">
+          <h3 class="card-title">因子贡献排名</h3>
+          <div class="bar-chart-container" id="bar-chart-container">
+            <div class="no-data">
+              <div class="no-data-icon">📈</div>
+              <p>加载中...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 单科室详情区域 -->
+      <div id="single-dept-section" class="card" style="display: none;">
+        <h3 class="card-title">因子贡献详情</h3>
+        <div id="dept-detail-container">
+          <!-- 由 comparison_table.js 渲染 -->
+        </div>
+      </div>
+
+      <!-- 多科室对比区域 -->
+      <div id="comparison-section" class="comparison-section" style="display: none;">
+        <div class="card">
+          <h3 class="card-title">科室排名</h3>
+          <div id="comparison-table-container">
+            <!-- 由 comparison_table.js 渲染 -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 脚本依赖（按顺序） -->
+  <script src="fetch_api.js"></script>
+  <script src="radar_chart.js"></script>
+  <script src="bar_chart.js"></script>
+  <script src="comparison_table.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

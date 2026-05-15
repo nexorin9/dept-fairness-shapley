@@ -1,0 +1,56 @@
+# Version control
+.git
+.gitignore
+
+# Python cache
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+.mypy_cache
+.ruff_cache
+*.egg-info
+
+# Virtual environments
+venv
+.venv
+env
+
+# Node.js
+node_modules
+dist
+npm-debug.log
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# Testing
+coverage
+htmlcov
+
+# Logs and temporary files
+logs
+*.log
+tmp
+temp
+*.tmp
+*.temp
+
+# Data files (keep sample data)
+# data/*.json is kept but not data/cache
+
+# Build artifacts
+build
+dist
+*.egg
+
+# Round metadata (not project files)
+progress.txt
+score.json
+ideas.md
+research.md
+task.json
+CLAUDE.md
